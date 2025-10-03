@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback} from 'react';
 import axios from 'axios';
 import { useParams, Link } from 'react-router-dom';
 import { API_BASE_URL } from '../App'; 
@@ -7,13 +7,9 @@ function ProductDetail() {
   // Lấy id từ URL
   const { id } = useParams(); 
   const [product, setProduct] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(true); 
 
-  useEffect(() => {
-    fetchProductDetail();
-  }, [id]);
-
-  const fetchProductDetail = async () => {
+  const fetchProductDetail = useCallback(async () => {
     try {
       // Gọi API: GET /api/products/:id
       const response = await axios.get(`${API_BASE_URL}/api/products/${id}`); 
@@ -21,9 +17,15 @@ function ProductDetail() {
       setLoading(false);
     } catch (error) {
       console.error('Lỗi khi lấy chi tiết sản phẩm:', error);
+      if (error.response && error.response.status === 404) {
+          setProduct(null); // Hiển thị thông báo "Không tìm thấy sản phẩm"
+      }
       setLoading(false);
     }
-  };
+  }, [id]);
+  useEffect(() => {
+    fetchProductDetail();
+  }, [id, fetchProductDetail]);
 
   if (loading) {
     return <div className="text-center">Đang tải chi tiết sản phẩm...</div>;

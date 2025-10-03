@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
-import { API_BASE_URL } from '../App'; // Nhập URL API cơ sở
+
+const API_BASE_URL = 'http://localhost:3000'; 
 
 function ProductList() {
   const [products, setProducts] = useState([]);
@@ -13,7 +14,7 @@ function ProductList() {
 
   const fetchProducts = async () => {
     try {
-      // Gọi API: GET /api/products
+      // SỬ DỤNG BASE_URL Ở ĐÂY
       const response = await axios.get(`${API_BASE_URL}/api/products`); 
       setProducts(response.data);
       setLoading(false);
@@ -26,9 +27,8 @@ function ProductList() {
   const handleDelete = async (id) => {
     if (window.confirm('Bạn có chắc chắn muốn xóa sản phẩm này không?')) {
       try {
-        // Gọi API: DELETE /api/products/:id
+        // API_BASE_URL đã được định nghĩa và sử dụng đúng
         await axios.delete(`${API_BASE_URL}/api/products/${id}`);
-        // Cập nhật lại danh sách sản phẩm sau khi xóa thành công
         fetchProducts(); 
       } catch (error) {
         console.error('Lỗi khi xóa sản phẩm:', error);

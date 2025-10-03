@@ -23,12 +23,17 @@ exports.getProductById = async (req, res) => {
 
 // 3. POST /api/products (Create new)
 exports.createProduct = async (req, res) => {
+    console.log("Dữ liệu nhận được:", req.body); 
     const product = new Product(req.body);
     try {
         const createdProduct = await product.save();
         res.status(201).json(createdProduct);
     } catch (error) {
-        res.status(400).json({ message: error.message });
+        console.error("LỖI KHI LƯU SẢN PHẨM:", error); 
+        res.status(400).json({ 
+            message: "Đã xảy ra lỗi khi lưu sản phẩm. Vui lòng kiểm tra thông tin.",
+            details: error.message
+        });
     }
 };
 

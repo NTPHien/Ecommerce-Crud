@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useNavigate, useParams } from 'react-router-dom';
-// Sửa lỗi import: Lấy biến từ file App.js
 import { API_BASE_URL } from '../App'; 
 
 function ProductForm() {
@@ -19,17 +18,13 @@ function ProductForm() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  // Định nghĩa URL API đầy đủ
-  // Vì API_BASE_URL chỉ là gốc, ta thêm /api/products vào
   const FULL_API_URL = `${API_BASE_URL}/api/products`; 
 
-  // Nếu ở chế độ chỉnh sửa, fetch dữ liệu sản phẩm hiện tại
   useEffect(() => {
     if (isEditMode) {
       const fetchProduct = async () => {
         setLoading(true);
         try {
-          // Lấy chi tiết sản phẩm: GET /api/products/:id
           const response = await axios.get(`${FULL_API_URL}/${id}`); 
           setFormData({
             name: response.data.name,
@@ -46,7 +41,7 @@ function ProductForm() {
       };
       fetchProduct();
     }
-  }, [isEditMode, id, FULL_API_URL]); // Thêm FULL_API_URL vào dependency list
+  }, [isEditMode, id, FULL_API_URL]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -61,7 +56,6 @@ function ProductForm() {
     setLoading(true);
     setError(null);
 
-    // XỬ LÝ LỖI GIÁ (PRICE): Loại bỏ dấu phân cách hàng nghìn và chuyển sang số
     const cleanedPrice = formData.price.toString().replace(/[,.]/g, ''); 
     const finalPrice = parseFloat(cleanedPrice);
 
@@ -82,11 +76,9 @@ function ProductForm() {
 
     try {
       if (isEditMode) {
-        // CHẾ ĐỘ CẬP NHẬT (PUT /api/products/:id)
         await axios.put(`${FULL_API_URL}/${id}`, productData); 
         alert('Cập nhật sản phẩm thành công!');
       } else {
-        // CHẾ ĐỘ TẠO MỚI (POST /api/products)
         await axios.post(FULL_API_URL, productData); 
         alert('Tạo sản phẩm mới thành công!');
       }
